@@ -19,12 +19,14 @@ let books = [
   }
 ];
 
+// Monotonic ID counter - never decreases, never reused
+// Initialized to highest initial ID + 1
+let nextId = 4;
+
 // Helper function to generate unique IDs
-// Finds the maximum existing ID and adds 1
+// Uses monotonic counter to ensure IDs are never reused
 function generateId() {
-  if (books.length === 0) return 1;
-  const maxId = Math.max(...books.map(book => book.id));
-  return maxId + 1;
+  return nextId++;
 }
 
 // Get all books
@@ -91,6 +93,8 @@ function resetBooks() {
       author: "Cal Newport"
     }
   );
+  // Reset monotonic counter to highest initial ID + 1
+  nextId = 4;
 }
 
 // Export all functions and the books array
